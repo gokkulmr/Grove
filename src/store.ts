@@ -55,6 +55,19 @@ export class Grove {
       CREATE TABLE IF NOT EXISTS memory_imports (
         memory_id TEXT PRIMARY KEY REFERENCES memories(id), bundle_hash TEXT NOT NULL, imported_at TEXT NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS decisions (
+        id TEXT PRIMARY KEY, repository_id TEXT NOT NULL REFERENCES repositories(id),
+        title TEXT NOT NULL, rationale TEXT NOT NULL, assumptions_json TEXT NOT NULL,
+        evidence_json TEXT NOT NULL, branches_json TEXT NOT NULL, baseline_json TEXT NOT NULL,
+        state TEXT NOT NULL CHECK(state IN ('candidate','reviewed')), created_at TEXT NOT NULL,
+        reviewed_at TEXT, reviewer TEXT
+      );
+      CREATE INDEX IF NOT EXISTS decisions_repository ON decisions(repository_id);
+      CREATE TABLE IF NOT EXISTS decision_reviews (
+        id TEXT PRIMARY KEY, decision_id TEXT NOT NULL REFERENCES decisions(id),
+        reviewer TEXT NOT NULL, reviewed_at TEXT NOT NULL, snapshot_id TEXT NOT NULL,
+        baseline_json TEXT NOT NULL
+      );
       CREATE TABLE IF NOT EXISTS snapshot_facts (
         snapshot_id TEXT NOT NULL REFERENCES snapshots(id), path TEXT NOT NULL, facts_json TEXT NOT NULL,
         PRIMARY KEY(snapshot_id,path)

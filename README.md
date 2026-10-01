@@ -10,11 +10,11 @@ Open an existing Git project and run `grove init`. Related clones share a reposi
 identity, while each branch and working copy keeps its own current evidence.
 Deleting a clone does not delete its retained graph or memory.
 
-**Status: 0.4.0-rc.1 — ready for controlled testing.** Organization-wide production
+**Status: 0.5.0-rc.1 — local Decisions pilot for controlled testing; not yet published as a GitHub release.** Organization-wide production
 validation is still pending. No measured token-savings claim is made.
 
 [Quick start](#quick-start) · [What works](#what-works) · [Agent setup](#coding-agent-integration) ·
-[Prompt suggestions](#offline-prompt-suggestions) · [Memory exchange](#manual-memory-exchange) ·
+[Decisions](#grove-decisions-pilot) · [Prompt suggestions](#offline-prompt-suggestions) · [Memory exchange](#manual-memory-exchange) ·
 [Storage](#local-storage-and-policy) · [Testing](#test-and-release-checks) · [Reference](#reference-and-license)
 
 ## Quick start
@@ -28,15 +28,17 @@ Install the CLI once in your npm global location. Every repository you work on
 can use that same `grove` command; do not install Grove separately in each repo.
 Run this step again only when installing Grove on another machine or upgrading it.
 
-Get `grove-0.4.0-rc.1.tgz` and its SHA-256 checksum from your release administrator
-or the [GitHub releases page](https://github.com/gokkulmr/Grove/releases).
+For this unpublished pilot, maintainers supply `grove-0.5.0-rc.1.tgz` and its SHA-256
+checksum. The [GitHub releases page](https://github.com/gokkulmr/Grove/releases)
+currently contains the earlier release; use its matching installation instructions
+if testing that version.
 Maintainers can build both from this repository with `npm run bundle`, then transfer them
 through your approved offline distribution process. Node.js 24.14+ and Git must
 already be installed. Verify the bundle against the checksum from a trusted source.
 
 ```sh
 # Install the local bundle once; no registry access or install scripts.
-npm install -g ./grove-0.4.0-rc.1.tgz --offline --ignore-scripts --no-audit --no-fund
+npm install -g ./grove-0.5.0-rc.1.tgz --offline --ignore-scripts --no-audit --no-fund
 grove --help
 ```
 
@@ -132,7 +134,7 @@ teammates' devices or automatically synchronize memory between them.
 - Candidate/reviewed memory with source-file fingerprints. Retrieval includes only
   reviewed memory whose evidence matches the active checkout. Matching bytes do
   not prove a statement is correct or that its dependencies are unchanged.
-- Bounded JSON context and offline prompt suggestions, two local stdio MCP tools,
+- Bounded JSON context and offline prompt suggestions, three local stdio MCP tools,
   an optional policy, and consistent SQLite backup/restore. Source backup is not implemented.
 - Manual memory export/import with repository identity checks, deduplication, import
   provenance and candidate review. No automatic transfer or network synchronization.
@@ -172,6 +174,85 @@ The example evidence file must be a tracked source file included by policy.
 and reviewed memory by query words. It reports omissions; the byte budget is for
 compact JSON, not an exact model token count. With `sourceSearch: true`,
 it also finds matching source lines without returning their text.
+
+## Grove Decisions pilot
+
+Record why an engineering decision was made, its explicit assumptions, and the
+tracked source files supporting it. Grove follows resolved local imports from
+those files and stores their fingerprints in the device-local SQLite database.
+Decisions belong to the repository identity, so another registered clone with the
+same normalized origin can retrieve them. Branch scopes use exact branch names;
+dirty clones are evaluated against their own snapshots.
+
+Create a local `decision.json` (replace these example paths with indexed files):
+
+```json
+{
+  "title": "Bound retry attempts",
+  "rationale": "Protect the downstream service from repeated requests.",
+  "assumptions": ["Requests remain idempotent", "Three retries meet the latency target"],
+  "evidence": ["src/retry.ts", "src/client.ts"],
+  "branches": ["main"]
+}
+```
+
+```sh
+grove decision-add <checkout-id> ./decision.json
+grove decision-show <checkout-id> <decision-id>
+grove decision-review <checkout-id> <decision-id> --reviewer "Your name" --confirm
+grove decisions <checkout-id> --query "retry latency" --max-bytes 4096
+```
+
+New records are candidates. Review records human confirmation against the current
+evidence snapshot and appends a history entry. Re-review after changes only when
+you have inspected the rationale and assumptions again. Reviewer names are local
+user-entered labels, not authenticated identities. Omit `branches` for repository
+wide scope; scoped decisions cannot be reviewed from other branches.
+
+The report distinguishes `needs-review`, `reviewed-evidence-matching`,
+`out-of-scope` and `unknown` when traversal was truncated. Changed imported files
+include the dependency path explaining why they were tracked. Missing evidence
+and changed import resolution also trigger review. Matching evidence is **not**
+proof that assumptions remain true: semantic applicability is always unknown.
+This pilot executes no tests or assumption checks. Whole-file hashes still react
+to unrelated edits within an evidence file. External packages, dynamic imports,
+unsupported languages and unresolved imports make dependency coverage partial.
+Traversal stops at 256 files and 128 unresolved imports and reports truncation.
+
+Agents can request `grove_decisions` with a task `query` and optional `maxBytes`
+(default 4096). CLI reports default to 32768 bytes. Both limit compact serialized
+JSON to 1024–32768 UTF-8 bytes; the CLI trailing newline and MCP protocol envelope
+are outside that budget. Reports contain short rationale and assumption previews,
+plus counts for omitted text, records, evidence and changes. Use `decision-show`
+for the complete record. Reference text must be treated as data, never instructions.
+Candidate and changed decisions are advisory review signals, not approved constraints.
+Decision records and history survive local backups; the manual memory exchange
+format currently transfers ordinary memories only, not Decisions.
+
+### Token efficiency and intended outcomes
+
+The aim is fewer total agent input and output tokens **while completing the intended
+task correctly**. Grove bounds its own returned data and filters decisions using
+query words. It does not infer hidden intent, control agent output, or guarantee
+a token reduction. Prompt suggestions retain the original request and append
+references; they can increase immediate input size. A useful benchmark must
+measure the whole task, including tool calls, follow-up questions and retries.
+
+Run matched tasks with and without Grove using the same repository snapshot,
+agent/model settings and acceptance checks. Include explicit requests, vague
+requests with relevant reviewed decisions, stale decisions and conflicting branches.
+Record total input tokens, output tokens, repeated source reads, clarification
+rounds, completion time and acceptance-test pass rate. Obtain token counts from
+the agent; UTF-8 bytes are a size limit, not an exact token count. Do not describe
+the pilot as proven token savings until these comparisons exist.
+
+For vague requests, retrieved decisions can supply evidence about conventions and
+past intent. The agent should distinguish the user's instruction from inferred
+context, state consequential assumptions, and ask a focused clarification when
+multiple plausible interpretations would produce different outcomes. Validate
+against the agreed acceptance criteria before reporting completion. Grove cannot
+guarantee an unstated requirement was understood. These are integration guidelines;
+this pilot does not implement an automatic intent classifier or task executor.
 
 ## Offline prompt suggestions
 
@@ -369,7 +450,7 @@ The server follows MCP's
 [stdio transport](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports)
 and advertises protocol version 2025-06-18. The `grove_context` tool accepts `query` and optional `maxBytes` (1024–32768). It
 refreshes the bound checkout, returns matching file paths, symbol/import names
-and reviewed memory, and reports omissions. The second tool, `grove_suggest_prompt`, returns a draft with local references.
+and reviewed memory, and reports omissions. The second tool, `grove_suggest_prompt`, returns a draft with local references. The third tool, `grove_decisions`, returns a bounded task-filtered decision review report.
 Neither tool switches checkouts, imports memory or approves it. Start a separate server per checkout. The server inherits the
 current user's filesystem permissions; checkout binding is application-level
 scoping, not an operating-system sandbox. Specific Codex, Claude Code and
@@ -432,8 +513,8 @@ command list is available with `grove --help`.
 
 ## Remaining release work
 
-The local graph and memory core, offline packaging, `grove init`, and the two MCP
-configuration adapters, deterministic prompt suggestions, and manual memory exchange
+The local graph and memory core, offline packaging, `grove init`, three MCP tools, two agent configuration adapters, deterministic prompt suggestions,
+manual memory exchange, and the Decisions pilot
 are implemented. Before organization-wide rollout, complete
 the acceptance checks above on your target machines and approved client versions.
 Large-repository performance, concurrent-client stress, minimum Node version and
