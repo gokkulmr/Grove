@@ -542,6 +542,52 @@ Use the saved receipts to diagnose metadata and repeated-context overhead. Real
 agent comparisons require isolated model runs with provider-reported usage,
 acceptance checks and repeated trials, as described in the Decisions section.
 
+## Actual Codex token benchmark (explicit cloud opt-in)
+
+This development harness uses cloud Codex inference on the generated synthetic
+sample only. Grove continues to run as a device-local stdio MCP server. It is not
+part of Grove's shipped runtime and refuses to run unless `GROVE_ALLOW_CLOUD=1`.
+Use it only when cloud testing of the synthetic app is authorized. The Codex CLI
+must already be installed and signed in; the harness never reads or copies auth
+files. Account usage applies to these model runs.
+
+```sh
+npm run build
+node benchmarks/offline.mjs artifacts/sample-fixture
+GROVE_ALLOW_CLOUD=1 GROVE_FIXTURE=./artifacts/sample-fixture node benchmarks/codex.mjs artifacts/token-comparison
+```
+
+Choose new output directories for every run. The default is two repeats per task
+and condition (eight model sessions), alternating baseline/Grove order. It pins
+`gpt-6.1-sol` with medium reasoning; override with `GROVE_MODEL`, `GROVE_EFFORT`
+and `GROVE_REPEATS` (1–5) when intentionally testing another configuration.
+Prompts, exact invocations, JSONL events, source changes, acceptance logs and a
+Markdown/JSON report are retained. User configuration is not loaded, so unrelated
+MCP servers are excluded. Each session uses the same sample source and architectural
+knowledge; only retrieval instructions and Grove availability differ. Grove must
+actually be called or the harness rejects the comparison.
+
+The agents implement their own changes and regression tests. Heldout checks are
+installed after each session exits. A single unambiguous `turn.completed.usage`
+receipt is required; the harness stops on failures or missing usage rather than
+inventing a count. Exact reported input tokens include cached input as a subset.
+Do not add cached input or separately reported reasoning tokens again to totals.
+Reported counts cover the agent session, including its tool conversation, but not
+this desktop planning chat or the manual preparation/review of fixture knowledge.
+Initialization time is recorded separately. Negative savings mean Grove used more
+tokens. Small sample sizes and caching variation prevent a universal savings claim.
+
+The first actual comparison used eight fresh sessions (two tasks, two repeats,
+with/without Grove) on the small shop sample. All heldout checks passed. Baseline
+input plus output totaled **282,152 tokens**; Grove totaled **368,063 tokens**:
+**85,911 more tokens (+30.45%)**, with no measured savings in total tokens.
+Cached input is included in those totals. Uncached input was 42,652 versus 39,358,
+but cache variation prevents treating that difference as a stable product saving.
+These results describe this Decisions-first configuration and sample only.
+The saved local `artifacts/codex-benchmark-20261003/REPORT.md` and `results.json`
+contain per-run exact counts, raw event hashes, verified identical starting trees,
+acceptance results and limitations. Artifacts are intentionally not committed.
+
 ## Remaining release work
 
 The local graph and memory core, offline packaging, `grove init`, three MCP tools, two agent configuration adapters, deterministic prompt suggestions,
