@@ -511,6 +511,37 @@ automatic contradiction resolution, source backup, or live cross-device synchron
 [Security boundaries](SECURITY.md) give the data and trust model. The full CLI
 command list is available with `grove --help`.
 
+## Sample app context benchmark
+
+Create an isolated shop sample and compare discount debugging and a small shipping
+feature using full scan, targeted search and Grove context plus Decisions:
+
+```sh
+npm run build
+node benchmarks/offline.mjs
+```
+
+The harness writes a fresh sample app, six isolated copies, reviewed fixture
+knowledge, input transcripts, fixed patches, acceptance-test logs and a JSON/Markdown
+report under a new `artifacts/benchmark-*` directory. Node.js, Git and `rg` must
+already be installed. The runner invokes no model or network transport; Git clones
+only the generated local seed. Run under an OS network-denial policy when verifying
+that boundary. It refuses an existing output directory.
+
+**This is a deterministic context replay, not an actual agent token benchmark.**
+Both arms receive identical task instructions and engineering knowledge. Each
+acceptance test fails before the change and passes after the same fixed patch is
+replayed. The runner measures UTF-8 input and patch bytes; actual input/output token
+fields are null. It does not measure agent reasoning, retries, caching, complete
+conversation overhead or successful inference of intent. It requests both Grove
+context and Decisions; other tool-selection strategies may behave differently.
+
+The initial small-app comparison found that this Grove configuration returned more
+context bytes than targeted search. Do not report this result as token savings.
+Use the saved receipts to diagnose metadata and repeated-context overhead. Real
+agent comparisons require isolated model runs with provider-reported usage,
+acceptance checks and repeated trials, as described in the Decisions section.
+
 ## Remaining release work
 
 The local graph and memory core, offline packaging, `grove init`, three MCP tools, two agent configuration adapters, deterministic prompt suggestions,
