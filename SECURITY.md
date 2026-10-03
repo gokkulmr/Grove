@@ -52,3 +52,11 @@ candidate until human review is explicitly confirmed against matching evidence.
 Conflicting statements are retained separately; Grove does not establish semantic
 truth. Exported memory can contain secrets entered by the user even though source
 bodies and checkout paths are not added by the exporter.
+
+`grove prepare --include-source` is an explicit exception to metadata-only output:
+it places current, policy-allowed tracked source bodies in a bounded local prompt.
+Without that flag preparation returns references and paths only. Source remains
+unpersisted in the graph database, but redirected prompt files and any agent
+receiving the packet can retain or transmit it. Grove never submits the packet.
+Complete files are hash-checked and a final refresh rejects changed snapshots;
+concurrent filesystem races remain outside the single-user trust boundary.

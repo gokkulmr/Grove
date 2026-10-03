@@ -1,0 +1,349 @@
+{
+  "method": "Actual Codex agents; fresh sessions; same synthetic app and engineering knowledge; alternating treatment order",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "repeats": 2,
+  "cliVersion": "codex-cli 0.160.0",
+  "results": [
+    {
+      "strategy": "prepare",
+      "preparationBytes": 0,
+      "preparedFiles": 0,
+      "id": "debug-rounding-1-baseline",
+      "task": "debug-rounding",
+      "repeat": 1,
+      "mode": "baseline",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 45757,
+      "setupMs": 0,
+      "seedCommit": "603a6b94ff528c48743bc605d72b6a397c7fe802",
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "acceptancePassed": true,
+      "acceptanceTests": 8,
+      "usage": {
+        "input_tokens": 62255,
+        "cached_input_tokens": 57344,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1036,
+        "reasoning_output_tokens": 59
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 4,
+      "failures": [],
+      "eventsSha256": "61ce3f0ff8d7251bebe8d7227d5b264245f446a4900aa6c878e18e3d3aee61a9",
+      "uncachedInputTokens": 4911
+    },
+    {
+      "strategy": "prepare",
+      "preparationBytes": 2421,
+      "preparedFiles": 4,
+      "id": "debug-rounding-1-grove",
+      "task": "debug-rounding",
+      "repeat": 1,
+      "mode": "grove",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 34502,
+      "setupMs": 2728,
+      "seedCommit": "7a68c849c5afffeaae6e739a194d740775a05129",
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "acceptancePassed": true,
+      "acceptanceTests": 7,
+      "usage": {
+        "input_tokens": 46988,
+        "cached_input_tokens": 39936,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 723,
+        "reasoning_output_tokens": 0
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 2,
+      "failures": [],
+      "eventsSha256": "836df8657af844741e5e8a3972cbbc88d63e2a8165984e2047e81623fba2e31f",
+      "uncachedInputTokens": 7052
+    },
+    {
+      "strategy": "prepare",
+      "preparationBytes": 0,
+      "preparedFiles": 0,
+      "id": "feature-shipping-1-baseline",
+      "task": "feature-shipping",
+      "repeat": 1,
+      "mode": "baseline",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 47669,
+      "setupMs": 0,
+      "seedCommit": "c77c8dc460f4ceb2a196156624aa24f0f555f5ce",
+      "seedTree": "ddefa8ed3baf26d85c34b3af5e92ce568bfc8f19",
+      "acceptancePassed": true,
+      "acceptanceTests": 5,
+      "usage": {
+        "input_tokens": 77734,
+        "cached_input_tokens": 69632,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 938,
+        "reasoning_output_tokens": 19
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 5,
+      "failures": [],
+      "eventsSha256": "2dde0b0dfe10e4b2d5635d50163c64b982fcd9fbe64f6acb75a559630355c40e",
+      "uncachedInputTokens": 8102
+    },
+    {
+      "strategy": "prepare",
+      "preparationBytes": 2435,
+      "preparedFiles": 4,
+      "id": "feature-shipping-1-grove",
+      "task": "feature-shipping",
+      "repeat": 1,
+      "mode": "grove",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 36606,
+      "setupMs": 2730,
+      "seedCommit": "77b85024d53bc8def2049b2fe55bfad5619e4873",
+      "seedTree": "ddefa8ed3baf26d85c34b3af5e92ce568bfc8f19",
+      "acceptancePassed": true,
+      "acceptanceTests": 8,
+      "usage": {
+        "input_tokens": 46991,
+        "cached_input_tokens": 39936,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 711,
+        "reasoning_output_tokens": 0
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 2,
+      "failures": [],
+      "eventsSha256": "79f05b02b3b982f2adadfaca26a7ec620dcd5ee1ca21bcc12f612189789cf389",
+      "uncachedInputTokens": 7055
+    },
+    {
+      "strategy": "prepare",
+      "preparationBytes": 2421,
+      "preparedFiles": 4,
+      "id": "debug-rounding-2-grove",
+      "task": "debug-rounding",
+      "repeat": 2,
+      "mode": "grove",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 40734,
+      "setupMs": 2710,
+      "seedCommit": "ac1ee7b1c0de40cb1c4e078926203b1f86c7fec5",
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "acceptancePassed": true,
+      "acceptanceTests": 7,
+      "usage": {
+        "input_tokens": 47058,
+        "cached_input_tokens": 39680,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 787,
+        "reasoning_output_tokens": 15
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 3,
+      "failures": [],
+      "eventsSha256": "fd537d6157e36aa5aa0e88890fd47ccf5ece406667afc54365b599618a21c0d6",
+      "uncachedInputTokens": 7378
+    },
+    {
+      "strategy": "prepare",
+      "preparationBytes": 0,
+      "preparedFiles": 0,
+      "id": "debug-rounding-2-baseline",
+      "task": "debug-rounding",
+      "repeat": 2,
+      "mode": "baseline",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 47100,
+      "setupMs": 0,
+      "seedCommit": "05423fa19bc59ccf2a5491d413ca3c7c2902ab77",
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "acceptancePassed": true,
+      "acceptanceTests": 7,
+      "usage": {
+        "input_tokens": 79090,
+        "cached_input_tokens": 73600,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 884,
+        "reasoning_output_tokens": 14
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 5,
+      "failures": [],
+      "eventsSha256": "e6eabbc8ae1ebd8f979914c85d01ed96371cfc368871cac79ed0b2eb4fc37d7c",
+      "uncachedInputTokens": 5490
+    },
+    {
+      "strategy": "prepare",
+      "preparationBytes": 2435,
+      "preparedFiles": 4,
+      "id": "feature-shipping-2-grove",
+      "task": "feature-shipping",
+      "repeat": 2,
+      "mode": "grove",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 44411,
+      "setupMs": 2700,
+      "seedCommit": "93d5960dce9bde6d64b279734e6335c5c3ae3d8e",
+      "seedTree": "ddefa8ed3baf26d85c34b3af5e92ce568bfc8f19",
+      "acceptancePassed": true,
+      "acceptanceTests": 7,
+      "usage": {
+        "input_tokens": 47046,
+        "cached_input_tokens": 39680,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 768,
+        "reasoning_output_tokens": 26
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 3,
+      "failures": [],
+      "eventsSha256": "35a680c39e39e09f03021506a7ed323788dd39007acb53c4b677b0588f98cc3e",
+      "uncachedInputTokens": 7366
+    },
+    {
+      "strategy": "prepare",
+      "preparationBytes": 0,
+      "preparedFiles": 0,
+      "id": "feature-shipping-2-baseline",
+      "task": "feature-shipping",
+      "repeat": 2,
+      "mode": "baseline",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 55395,
+      "setupMs": 0,
+      "seedCommit": "52e34d69000a089c9a1de47326939a4fbe05a11f",
+      "seedTree": "ddefa8ed3baf26d85c34b3af5e92ce568bfc8f19",
+      "acceptancePassed": true,
+      "acceptanceTests": 10,
+      "usage": {
+        "input_tokens": 78013,
+        "cached_input_tokens": 69760,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 929,
+        "reasoning_output_tokens": 54
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 4,
+      "failures": [],
+      "eventsSha256": "781d1ce22968d2d39ec3028a400a8dc375885f6069615df984f4e2cdcc1cf5b3",
+      "uncachedInputTokens": 8253
+    }
+  ],
+  "comparisons": [
+    {
+      "task": "debug-rounding",
+      "baseline": {
+        "input": 141345,
+        "cached": 130944,
+        "output": 1920
+      },
+      "grove": {
+        "input": 94046,
+        "cached": 79616,
+        "output": 1510
+      },
+      "inputSaved": 47299,
+      "outputSaved": 410,
+      "totalSaved": 47709,
+      "savingsPercent": 33.3,
+      "allPassed": true
+    },
+    {
+      "task": "feature-shipping",
+      "baseline": {
+        "input": 155747,
+        "cached": 139392,
+        "output": 1867
+      },
+      "grove": {
+        "input": 94037,
+        "cached": 79616,
+        "output": 1479
+      },
+      "inputSaved": 61710,
+      "outputSaved": 388,
+      "totalSaved": 62098,
+      "savingsPercent": 39.4,
+      "allPassed": true
+    }
+  ],
+  "overall": {
+    "baseline": {
+      "input": 297092,
+      "cached": 270336,
+      "output": 3787
+    },
+    "grove": {
+      "input": 188083,
+      "cached": 159232,
+      "output": 2989
+    },
+    "allPassed": true
+  },
+  "verifiedSummary": {
+    "baseline": {
+      "input": 297092,
+      "cached": 270336,
+      "output": 3787,
+      "uncached": 26756,
+      "total": 300879,
+      "commands": 18
+    },
+    "grove": {
+      "input": 188083,
+      "cached": 159232,
+      "output": 2989,
+      "uncached": 28851,
+      "total": 191072,
+      "commands": 10
+    },
+    "saved": {
+      "input": 109009,
+      "output": 798,
+      "total": 109807,
+      "percent": 36.5
+    }
+  },
+  "verification": {
+    "usageReceipts": 8,
+    "heldoutPasses": 8,
+    "sameStartingTrees": true,
+    "preparedFilesMatchInitialGitBytes": true,
+    "noGroveMcpCallsInPreparedMode": true
+  },
+  "previousAttempts": [
+    {
+      "receipt": "20261003-preflight-incomplete.json",
+      "outcome": "Grove timed out after tests, no usage receipt; excluded from completed-pair totals; token cost unknown"
+    },
+    {
+      "receipt": "20261003-preflight-first-handoff.json",
+      "outcome": "First complete preflight pair increased tokens; next baseline failed at model capacity. Retained, not used as the final fixed-condition comparison."
+    }
+  ]
+}

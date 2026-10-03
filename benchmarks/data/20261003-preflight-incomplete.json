@@ -1,0 +1,61 @@
+{
+  "method": "Actual Codex agents; fresh sessions; same synthetic app and engineering knowledge; alternating treatment order",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "repeats": 2,
+  "cliVersion": "codex-cli 0.160.0",
+  "results": [
+    {
+      "strategy": "prepare",
+      "preparationBytes": 0,
+      "preparedFiles": 0,
+      "id": "debug-rounding-1-baseline",
+      "task": "debug-rounding",
+      "repeat": 1,
+      "mode": "baseline",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 46356,
+      "setupMs": 0,
+      "seedCommit": "730d250f344ca302e81aa6638dd9e0522dbe6cca",
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "acceptancePassed": true,
+      "acceptanceTests": 7,
+      "usage": {
+        "input_tokens": 79957,
+        "cached_input_tokens": 69376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 850,
+        "reasoning_output_tokens": 12
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 5,
+      "failures": []
+    },
+    {
+      "strategy": "prepare",
+      "preparationBytes": 2075,
+      "preparedFiles": 4,
+      "id": "debug-rounding-1-grove",
+      "task": "debug-rounding",
+      "repeat": 1,
+      "mode": "grove",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": null,
+      "wallMs": 632348,
+      "setupMs": 2660,
+      "seedCommit": "23202e7a0aa55dd75b6aebd5630922d656f9fbb2",
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "acceptancePassed": true,
+      "acceptanceTests": 6,
+      "usage": null,
+      "usageReceipts": 0,
+      "groveCalls": 0,
+      "commandExecutions": 3,
+      "failures": []
+    }
+  ]
+}

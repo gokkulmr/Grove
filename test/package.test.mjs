@@ -21,7 +21,7 @@ test('offline tarball installs without a source clone and serves MCP from instal
   const packageDir = join(prefix, ...(process.platform === 'win32' ? [] : ['lib']), 'node_modules', 'grove');
   const cli = join(packageDir, 'dist/cli.js');
   assert.equal(existsSync(join(packageDir, 'src')), false);
-  assert.match(run(process.execPath, [cli, '--help']), /0.5.0-rc.1/);
+  assert.match(run(process.execPath, [cli, '--help']), /0.6.0-rc.1/);
   if (process.platform !== 'win32') assert.match(run(join(prefix, 'bin/grove'), ['--help']), /init/);
   const repo = join(root, 'existing-project'); mkdirSync(repo);
   run('git', ['init', repo]);
@@ -40,6 +40,10 @@ test('offline tarball installs without a source clone and serves MCP from instal
   const added = JSON.parse(run(process.execPath, [cli, 'decision-add', checkoutId, decisionFile, '--home', home]));
   run(process.execPath, [cli, 'decision-review', checkoutId, added.decisionId, '--reviewer', 'Package test', '--confirm', '--home', home]);
 
+  const prepared = JSON.parse(run(process.execPath, [cli, 'prepare', checkoutId, 'Fix retry', '--include-source', '--json', '--home', home]));
+  assert.match(prepared.preparedPrompt, /export function retry/);
+  assert.equal(prepared.includedReferences, 1);
+  assert.equal(run(process.execPath, [cli, 'prepare', checkoutId, 'Fix retry', '--include-source', '--home', home]).trim(), prepared.preparedPrompt);
   const requests = [
     { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'package-test', version: '1' } } },
     { jsonrpc: '2.0', method: 'notifications/initialized' },

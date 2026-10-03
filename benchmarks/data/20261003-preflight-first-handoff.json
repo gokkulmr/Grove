@@ -1,0 +1,101 @@
+{
+  "method": "Actual Codex agents; fresh sessions; same synthetic app and engineering knowledge; alternating treatment order",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "repeats": 2,
+  "cliVersion": "codex-cli 0.160.0",
+  "results": [
+    {
+      "strategy": "prepare",
+      "preparationBytes": 0,
+      "preparedFiles": 0,
+      "id": "debug-rounding-1-baseline",
+      "task": "debug-rounding",
+      "repeat": 1,
+      "mode": "baseline",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 45067,
+      "setupMs": 0,
+      "seedCommit": "daca3edb346c86787df535d324ed02bc42de41ba",
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "acceptancePassed": true,
+      "acceptanceTests": 7,
+      "usage": {
+        "input_tokens": 62052,
+        "cached_input_tokens": 54784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 837,
+        "reasoning_output_tokens": 19
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 3,
+      "failures": []
+    },
+    {
+      "strategy": "prepare",
+      "preparationBytes": 2075,
+      "preparedFiles": 4,
+      "id": "debug-rounding-1-grove",
+      "task": "debug-rounding",
+      "repeat": 1,
+      "mode": "grove",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 62811,
+      "setupMs": 2679,
+      "seedCommit": "f68b824a445a45597c68141ea39fc146e12fac1f",
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "acceptancePassed": true,
+      "acceptanceTests": 6,
+      "usage": {
+        "input_tokens": 81021,
+        "cached_input_tokens": 75136,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 813,
+        "reasoning_output_tokens": 12
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 5,
+      "failures": []
+    },
+    {
+      "strategy": "prepare",
+      "preparationBytes": 0,
+      "preparedFiles": 0,
+      "id": "feature-shipping-1-baseline",
+      "task": "feature-shipping",
+      "repeat": 1,
+      "mode": "baseline",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 1,
+      "wallMs": 10110,
+      "setupMs": 0,
+      "seedCommit": "1f0fc6bb73115e25e2d85d0c1e7d10143e155afe",
+      "seedTree": "ddefa8ed3baf26d85c34b3af5e92ce568bfc8f19",
+      "acceptancePassed": false,
+      "acceptanceTests": 5,
+      "usage": null,
+      "usageReceipts": 0,
+      "groveCalls": 0,
+      "commandExecutions": 1,
+      "failures": [
+        {
+          "type": "error",
+          "message": "Selected model is at capacity. Please try a different model."
+        },
+        {
+          "type": "turn.failed",
+          "error": {
+            "message": "Selected model is at capacity. Please try a different model."
+          }
+        }
+      ]
+    }
+  ]
+}

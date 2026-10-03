@@ -1,0 +1,115 @@
+{
+  "baselineFile": "20261003-before.json",
+  "aggregateInputIncrease": 85282,
+  "aggregateOutputIncrease": 629,
+  "attribution": "Traces establish extra retrieval without replacing most discovery. Per-request token breakdown is unavailable; do not attribute exact token deltas to individual fields or calls.",
+  "traces": [
+    {
+      "id": "debug-rounding-1-baseline",
+      "mode": "baseline",
+      "commandsBeforeEdit": [
+        "/bin/zsh -lc \"pwd; rg --files -g '\"'!node_modules'\"' -g '\"'!package-lock.json'\"' -g '\"'!yarn.lock'\"' -g '\"'!pnpm-lock.yaml'\"' -g '\"'!*'\"\\\\.git*'\"",
+        "/bin/zsh -lc \"rg --files --hidden -g 'AGENTS.md' -g '\"'!node_modules'\"' -g '\"'!.git'\"'; cat engineering-contract.json package.json src/cart.js src/money.js src/coupon.js src/shipping.js src/order.js test/basic.test.js\""
+      ],
+      "totalCommands": 4,
+      "mcp": []
+    },
+    {
+      "id": "debug-rounding-1-grove",
+      "mode": "grove",
+      "commandsBeforeEdit": [
+        "/bin/zsh -lc \"pwd; rg --files -g '\"'!node_modules'\"' -g '\"'!package-lock.json'\"' -g '\"'!.git'\"' -g 'AGENTS.md' -g 'package.json' -g '*.js' -g '*.md'\"",
+        "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"' -g '\"'!node_modules'\"'; cat package.json src/order.js src/money.js src/shipping.js test/basic.test.js; git status --short\""
+      ],
+      "totalCommands": 4,
+      "mcp": [
+        {
+          "tool": "grove_decisions",
+          "responseBytes": 1344,
+          "coreDecisionBytes": 342
+        }
+      ]
+    },
+    {
+      "id": "feature-shipping-1-baseline",
+      "mode": "baseline",
+      "commandsBeforeEdit": [
+        "/bin/zsh -lc \"pwd; rg --files -g 'AGENTS.md' -g 'engineering-contract.json' -g 'package.json' -g '*test*' -g '*shipping*' -g '*quote*'\"",
+        "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git/**'\"'; cat engineering-contract.json package.json src/shipping.js test/basic.test.js\"",
+        "/bin/zsh -lc 'cat src/order.js src/coupon.js src/cart.js src/money.js; git status --short'"
+      ],
+      "totalCommands": 5,
+      "mcp": []
+    },
+    {
+      "id": "feature-shipping-1-grove",
+      "mode": "grove",
+      "commandsBeforeEdit": [
+        "/bin/zsh -lc \"pwd; rg --files -g '\"'!node_modules'\"' -g '\"'!package-lock.json'\"' -g '\"'!yarn.lock'\"' -g '\"'!.git'\"' -g '\"'!vendor'\"'\"",
+        "/bin/zsh -lc 'ls -a; cat package.json src/order.js src/shipping.js src/coupon.js src/cart.js src/money.js test/basic.test.js; git status --short'"
+      ],
+      "totalCommands": 4,
+      "mcp": [
+        {
+          "tool": "grove_decisions",
+          "responseBytes": 1352,
+          "coreDecisionBytes": 350
+        }
+      ]
+    },
+    {
+      "id": "debug-rounding-2-grove",
+      "mode": "grove",
+      "commandsBeforeEdit": [
+        "/bin/zsh -lc \"pwd; rg --files -g '\"'!node_modules'\"' -g '\"'!package-lock.json'\"' -g '\"'!.git'\"' -g 'AGENTS.md' -g '*.js' -g 'package.json' -g '*test*'; git status --short\"",
+        "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"' -g '\"'!node_modules'\"' -g '\"'!.grove'\"'; cat package.json src/order.js src/money.js src/shipping.js test/basic.test.js\""
+      ],
+      "totalCommands": 4,
+      "mcp": [
+        {
+          "tool": "grove_decisions",
+          "responseBytes": 1344,
+          "coreDecisionBytes": 342
+        }
+      ]
+    },
+    {
+      "id": "debug-rounding-2-baseline",
+      "mode": "baseline",
+      "commandsBeforeEdit": [
+        "/bin/zsh -lc \"pwd; rg --files -g '\"'!node_modules'\"' -g '\"'!package-lock.json'\"' -g '\"'!yarn.lock'\"' -g '\"'!pnpm-lock.yaml'\"' -g '\"'!*'\"\\\\.git*'\"",
+        "/bin/zsh -lc \"rg --files --hidden -g AGENTS.md -g '\"'!node_modules'\"' -g '\"'!.git'\"'; cat engineering-contract.json package.json src/cart.js src/money.js src/coupon.js src/order.js src/shipping.js test/basic.test.js\""
+      ],
+      "totalCommands": 4,
+      "mcp": []
+    },
+    {
+      "id": "feature-shipping-2-grove",
+      "mode": "grove",
+      "commandsBeforeEdit": [
+        "/bin/zsh -lc \"pwd; rg --files -g 'AGENTS.md' -g 'package.json' -g '*test*' -g '*quote*' -g '*shipping*' -g '*order*'\"",
+        "/bin/zsh -lc \"rg --files --hidden -g '\"'!node_modules'\"' -g '\"'!.git'\"'; cat package.json src/shipping.js src/order.js test/basic.test.js\"",
+        "/bin/zsh -lc 'cat src/money.js src/cart.js src/coupon.js; git status --short'"
+      ],
+      "totalCommands": 5,
+      "mcp": [
+        {
+          "tool": "grove_decisions",
+          "responseBytes": 1352,
+          "coreDecisionBytes": 350
+        }
+      ]
+    },
+    {
+      "id": "feature-shipping-2-baseline",
+      "mode": "baseline",
+      "commandsBeforeEdit": [
+        "/bin/zsh -lc \"pwd && rg --files -g 'AGENTS.md' -g 'engineering-contract.json' -g 'package.json' -g '*test*' -g '*quote*' -g '*shipping*'\"",
+        "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git/**'\"' -g '\"'!node_modules/**'\"' && cat engineering-contract.json package.json src/shipping.js test/basic.test.js\"",
+        "/bin/zsh -lc 'cat src/order.js src/cart.js src/coupon.js src/money.js && git status --short'"
+      ],
+      "totalCommands": 4,
+      "mcp": []
+    }
+  ]
+}

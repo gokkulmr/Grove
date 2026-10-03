@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
+import { preparePrompt } from './prepare.ts';
 import { Grove } from './store.ts';
 import { context } from './context.ts';
 import { backup, restoreBackup } from './backup.ts';
@@ -9,7 +10,7 @@ import { suggestPrompt } from './suggest.ts';
 import { exportMemories, importMemories, reviewMemory } from './exchange.ts';
 import { addDecision, readDecision, showDecision, reviewDecision, decisionReport } from './decisions.ts';
 
-const help = `Grove 0.5.0-rc.1 — offline repository graphs and memory
+const help = `Grove 0.6.0-rc.1 — offline repository graphs and memory
 
 Usage: grove <command> [arguments]
 
@@ -31,6 +32,8 @@ Usage: grove <command> [arguments]
                                     Record human review against current evidence
   decisions <checkout-id> [--query <words>] [--max-bytes <budget>]
                                     Compact change-review report; no checks executed
+  prepare <checkout-id> <prompt> [--include-source] [--max-bytes <budget>]
+                                    Build bounded initial agent context locally; --json adds receipt
   suggest <checkout-id> <prompt>     Draft a prompt with bounded local reference data
   export <checkout-id> <new-file>    Export matching reviewed memory for manual transfer
   import <checkout-id> <file> [--dry-run]
@@ -44,7 +47,7 @@ Usage: grove <command> [arguments]
 
 Options: --home <directory>          Local store (GROVE_HOME; legacy PROJECTG_HOME or ~/.projectg)
          --help                     Show this help
-         --json                     Print machine-readable init output in a terminal
+         --json                     Print a machine-readable init result or preparation receipt
 
 No network, model calls, updates, telemetry, or Git transports.
 Bundled parsers cover TypeScript, JavaScript and Python; other languages have file-level graphs.
@@ -57,20 +60,21 @@ try {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     home: { type: 'string' }, help: { type: 'boolean' }, fork: { type: 'boolean' },
     confirm: { type: 'boolean' }, evidence: { type: 'string' }, reviewed: { type: 'boolean' },
-    'max-bytes': { type: 'string' }, 'dry-run': { type: 'boolean' },
+    'include-source': { type: 'boolean' }, 'max-bytes': { type: 'string' }, 'dry-run': { type: 'boolean' },
     agents: { type: 'string' }, json: { type: 'boolean' },
     reviewer: { type: 'string' }, query: { type: 'string' },
   } });
   const [command, ...args] = positionals;
   if (values.help || !command) process.stdout.write(help);
   else {
-    const arities: Record<string, number> = { init: -1, backup: 1, restore: 2, register: 1, status: 0, index: 1, graph: 1, 'mark-deleted': 1, remember: 2, memories: 1, context: 2, suggest: 2, export: 2, import: 2, review: 2, 'decision-add': 2, 'decision-show': 2, 'decision-review': 2, decisions: 1 };
+    const arities: Record<string, number> = { init: -1, backup: 1, restore: 2, register: 1, status: 0, index: 1, graph: 1, 'mark-deleted': 1, remember: 2, memories: 1, context: 2, suggest: 2, prepare: 2, export: 2, import: 2, review: 2, 'decision-add': 2, 'decision-show': 2, 'decision-review': 2, decisions: 1 };
     if (!Object.hasOwn(arities, command) || (command === 'init' ? args.length > 1 : args.length !== arities[command])) throw new Error('Invalid command or arguments. Run with --help.');
     if (values['dry-run'] && !['init', 'import'].includes(command)) throw new Error('--dry-run is only supported for init and import');
     if (values.agents !== undefined && command !== 'init') throw new Error('--agents is only supported for init');
     if (command === 'mark-deleted' && !values.confirm) throw new Error('Use --confirm only after confirming this checkout was deleted');
     if (command === 'review' && !values.confirm) throw new Error('Use --confirm after reviewing the memory statement and its source evidence');
     if (command === 'decision-review' && (!values.confirm || !values.reviewer)) throw new Error('Decision review requires --reviewer and --confirm after inspecting rationale, assumptions and current evidence');
+    if (values['include-source'] && command !== 'prepare') throw new Error('--include-source is only supported for prepare');
     if (values.query !== undefined && command !== 'decisions') throw new Error('--query is only supported for decisions');
     if (values.reviewer !== undefined && command !== 'decision-review') throw new Error('--reviewer is only supported for decision-review');
     if (command !== 'restore' && command !== 'init') store = new Grove(values.home);
@@ -99,13 +103,15 @@ try {
       case 'decision-show': result = showDecision(store!, args[0], args[1]); break;
       case 'decision-review': result = reviewDecision(store!, args[0], args[1], values.reviewer!); break;
       case 'decisions': result = decisionReport(store!, args[0], values.query, values['max-bytes'] === undefined ? undefined : Number(values['max-bytes'])); break;
+      case 'prepare': result = preparePrompt(store!, args[0], args[1], { includeSource: values['include-source'], maxBytes: values['max-bytes'] === undefined ? undefined : Number(values['max-bytes']) }); break;
       case 'suggest': result = suggestPrompt(store!, args[0], args[1], values['max-bytes'] === undefined ? undefined : Number(values['max-bytes'])); break;
       case 'export': result = exportMemories(store!, args[0], args[1]); break;
       case 'import': result = importMemories(store!, args[0], args[1], values['dry-run']); break;
       case 'review': result = reviewMemory(store!, args[0], args[1]); break;
       case 'context': result = context(store, args[0], args[1], values['max-bytes'] === undefined ? undefined : Number(values['max-bytes'])); break;
     }
-    if (command === 'init' && process.stdout.isTTY && !values.json) {
+    if (command === 'prepare' && !values.json) process.stdout.write((result as any).preparedPrompt + '\n');
+    else if (command === 'init' && process.stdout.isTTY && !values.json) {
       const value = result as any;
       process.stdout.write(`\nGrove ${value.dryRun ? 'preview' : 'ready'}\n\nProject: ${value.checkoutPath}\nStore: ${value.store}\nSource files: ${value.trackedSourceFiles}\n`);
       if (value.dryRun) process.stdout.write(`${value.actions.join('\n')}\n\n${value.note}\n`);

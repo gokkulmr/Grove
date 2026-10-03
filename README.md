@@ -10,11 +10,11 @@ Open an existing Git project and run `grove init`. Related clones share a reposi
 identity, while each branch and working copy keeps its own current evidence.
 Deleting a clone does not delete its retained graph or memory.
 
-**Status: 0.5.0-rc.1 — local Decisions pilot for controlled testing; not yet published as a GitHub release.** Organization-wide production
-validation is still pending. No measured token-savings claim is made.
+**Status: 0.6.0-rc.1 — local preparation and Decisions pilot for controlled testing; not yet published as a GitHub release.** Organization-wide production
+validation is still pending. Measured sample results appear below; organization-wide savings are not established.
 
 [Quick start](#quick-start) · [What works](#what-works) · [Agent setup](#coding-agent-integration) ·
-[Decisions](#grove-decisions-pilot) · [Prompt suggestions](#offline-prompt-suggestions) · [Memory exchange](#manual-memory-exchange) ·
+[Prepare](#prepare-context-before-the-agent-starts) · [Decisions](#grove-decisions-pilot) · [Prompt suggestions](#offline-prompt-suggestions) · [Memory exchange](#manual-memory-exchange) ·
 [Storage](#local-storage-and-policy) · [Testing](#test-and-release-checks) · [Reference](#reference-and-license)
 
 ## Quick start
@@ -28,7 +28,7 @@ Install the CLI once in your npm global location. Every repository you work on
 can use that same `grove` command; do not install Grove separately in each repo.
 Run this step again only when installing Grove on another machine or upgrading it.
 
-For this unpublished pilot, maintainers supply `grove-0.5.0-rc.1.tgz` and its SHA-256
+For this unpublished pilot, maintainers supply `grove-0.6.0-rc.1.tgz` and its SHA-256
 checksum. The [GitHub releases page](https://github.com/gokkulmr/Grove/releases)
 currently contains the earlier release; use its matching installation instructions
 if testing that version.
@@ -38,7 +38,7 @@ already be installed. Verify the bundle against the checksum from a trusted sour
 
 ```sh
 # Install the local bundle once; no registry access or install scripts.
-npm install -g ./grove-0.5.0-rc.1.tgz --offline --ignore-scripts --no-audit --no-fund
+npm install -g ./grove-0.6.0-rc.1.tgz --offline --ignore-scripts --no-audit --no-fund
 grove --help
 ```
 
@@ -253,6 +253,60 @@ multiple plausible interpretations would produce different outcomes. Validate
 against the agreed acceptance criteria before reporting completion. Grove cannot
 guarantee an unstated requirement was understood. These are integration guidelines;
 this pilot does not implement an automatic intent classifier or task executor.
+
+## Prepare context before the agent starts
+
+The original benchmark exposed an integration problem: Grove added a model-driven
+memory lookup while the agent still performed normal discovery and source reads.
+Across four runs per condition, both conditions executed 17 shell commands; Grove
+also made four MCP calls. Its decision response contained about 1.35 KB of JSON,
+while the core decision text, evidence paths and status occupied about 0.35 KB.
+Those are byte measurements, not a per-field attribution of token costs. The exact
+aggregate usage and diagnostic trace summaries are preserved in
+`benchmarks/data/20261003-before.json` and `20261003-diagnosis.json`.
+
+Use `prepare` as a **local preflight before the first model call**, so the agent
+receives relevant context in its initial request. It preserves the original task,
+selects reviewed matching decisions and memories, ranks paths/symbols, and includes
+up to three root files plus direct imports/callers (at most eight files). This
+avoids registering Grove tools or making a model-driven retrieval call when the
+prepared context is sufficient. MCP remains useful for missing context later.
+
+```sh
+# Metadata and reviewed references only:
+grove prepare <checkout-id> "Fix retry handling" --max-bytes 8192
+
+# Explicitly include complete current source files in the local output:
+grove prepare <checkout-id> "Fix retry handling" --include-source --max-bytes 8192 > /path/outside-the-project/prepared-prompt.txt
+
+# Optional JSON receipt; the agent receives only preparedPrompt:
+grove prepare <checkout-id> "Fix retry handling" --include-source --json
+```
+
+Pass the text output as the initial prompt to your approved agent. No prompt is
+submitted by Grove. A consuming cloud agent would receive any included source;
+use an offline agent to preserve device-only processing. Source is never retained
+in Grove's graph database. Protect redirected prompt files as source code.
+
+The full UTF-8 prepared prompt is bounded by `maxBytes` (default 8192, allowed
+1024–32768), excluding the CLI newline or optional JSON receipt. Source inclusion
+requires `--include-source`; only indexed, policy-allowed tracked files are eligible.
+Files are complete or omitted, never silently clipped. Paths are checked for
+symlinks, bytes are matched against the indexed hash, and a final refresh rejects
+concurrent edits or branch/policy changes. Very tight budgets can fail with a request
+to increase the limit rather than discard review warnings.
+
+Candidate, stale, out-of-branch and uncertain decision text is withheld and counted
+as requiring review. Complete rationale and assumptions are included only if they
+fit; otherwise the reference is omitted explicitly. Generic query words are filtered.
+The packet describes partial coverage and omission counts; it does not infer unstated
+intent or establish semantic truth. Read additional source and decisions when needed.
+No relevant matches produces the original prompt without appended boilerplate.
+
+The MCP `grove_decisions` response now uses a smaller agent view. `grove decisions`
+and `decision-show` retain the audit details. Do not force a memory call for every
+small task when the agent already has the necessary information. Lower byte size
+alone is not proof of token savings; compare full agent usage and correctness.
 
 ## Offline prompt suggestions
 
@@ -504,7 +558,7 @@ agent versions, repository size, policy and results for these checks:
    on every target OS. Set pass thresholds before rollout.
 
 Compare output bytes, model tokens, task time and correctness against pinned
-no-Grove and Graft baselines. Grove has no measured savings claim yet. Current
+no-Grove and Graft baselines. Repeat the measured sample comparisons on your target workloads. Current
 limitations include repeated full-file hashing, no semantic model-based rewriting,
 automatic contradiction resolution, source backup, or live cross-device synchronization.
 
@@ -554,7 +608,7 @@ files. Account usage applies to these model runs.
 ```sh
 npm run build
 node benchmarks/offline.mjs artifacts/sample-fixture
-GROVE_ALLOW_CLOUD=1 GROVE_FIXTURE=./artifacts/sample-fixture node benchmarks/codex.mjs artifacts/token-comparison
+GROVE_ALLOW_CLOUD=1 GROVE_TREATMENT=prepare GROVE_FIXTURE=./artifacts/sample-fixture node benchmarks/codex.mjs artifacts/token-comparison
 ```
 
 Choose new output directories for every run. The default is two repeats per task
@@ -564,8 +618,9 @@ and `GROVE_REPEATS` (1–5) when intentionally testing another configuration.
 Prompts, exact invocations, JSONL events, source changes, acceptance logs and a
 Markdown/JSON report are retained. User configuration is not loaded, so unrelated
 MCP servers are excluded. Each session uses the same sample source and architectural
-knowledge; only retrieval instructions and Grove availability differ. Grove must
-actually be called or the harness rejects the comparison.
+knowledge; only retrieval instructions and Grove availability differ. The `prepare` treatment computes local context before inference and registers no
+MCP server. Set `GROVE_TREATMENT=mcp` to test the on-demand tool route; that route
+requires an actual Grove call. Both routes retain their preparation or call receipts.
 
 The agents implement their own changes and regression tests. Heldout checks are
 installed after each session exits. A single unambiguous `turn.completed.usage`
@@ -588,14 +643,43 @@ The saved local `artifacts/codex-benchmark-20261003/REPORT.md` and `results.json
 contain per-run exact counts, raw event hashes, verified identical starting trees,
 acceptance results and limitations. Artifacts are intentionally not committed.
 
+### Verified preflight fix result
+
+The final eight-run comparison used the same sample, tasks, model and heldout checks,
+with two repeats per condition and alternating order. All eight runs passed:
+
+| Condition | Input tokens (including cache) | Output tokens | Total |
+|---|---:|---:|---:|
+| Without Grove | 297,092 | 3,787 | 300,879 |
+| Grove prepare with explicit source handoff | 188,083 | 2,989 | 191,072 |
+
+That is **109,807 fewer total tokens (36.5%)** in this sample: 109,009 input and
+798 output tokens. Shell commands decreased from 18 to 10, and the prepared runs
+needed no Grove MCP lookup. Preparation selected four current files per run and
+verified them against the initial Git content. This workflow change is required;
+connecting MCP alone does not apply preflight preparation automatically.
+
+Uncached input rose from 26,756 to 28,851. These are total-token measurements,
+not demonstrated billing-cost savings or a guarantee for other tasks. The initial
+preflight wording still produced duplicate reads and a higher-cost debugging pair;
+that result, a timed-out measurement without usage, and a model-capacity failure
+are preserved as data. They are excluded from the final completed-pair totals,
+not treated as zero-cost runs. Aggregate counts exclude development and retry costs.
+
+`benchmarks/data/20261003-after.json` retains the independently verified final
+receipts and source checks. The original receipt, diagnostic traces and unsuccessful
+attempts are also versioned there. Full local raw logs and the detailed diagnosis
+are in `artifacts/codex-handoff-20261003/`. Source/package tests passed with networking
+denied; real Codex tests used only the explicitly authorized synthetic sample.
+
 ## Remaining release work
 
 The local graph and memory core, offline packaging, `grove init`, three MCP tools, two agent configuration adapters, deterministic prompt suggestions,
-manual memory exchange, and the Decisions pilot
+manual memory exchange, Decisions and local preflight preparation
 are implemented. Before organization-wide rollout, complete
 the acceptance checks above on your target machines and approved client versions.
 Large-repository performance, concurrent-client stress, minimum Node version and
-Windows/Linux validation still need recorded results. Token savings are unmeasured.
+Windows/Linux validation still need recorded results. Token savings on representative organization workloads still need validation.
 
 Model-based prompt rewriting, background watching, automatic memory contradiction
 resolution, source backup and live cross-device synchronization are not implemented.

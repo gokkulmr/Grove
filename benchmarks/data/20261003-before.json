@@ -1,0 +1,297 @@
+{
+  "method": "Actual Codex agents; fresh sessions; same synthetic app and engineering knowledge; alternating treatment order",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "repeats": 2,
+  "cliVersion": "codex-cli 0.160.0",
+  "results": [
+    {
+      "id": "debug-rounding-1-baseline",
+      "task": "debug-rounding",
+      "repeat": 1,
+      "mode": "baseline",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 41687,
+      "setupMs": 0,
+      "seedCommit": "84a33d51ee5586bc75c6dec0f2f2be2f252ec235",
+      "acceptancePassed": true,
+      "acceptanceTests": 7,
+      "usage": {
+        "input_tokens": 61917,
+        "cached_input_tokens": 57088,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 898,
+        "reasoning_output_tokens": 35
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 4,
+      "failures": [],
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "uncachedInputTokens": 4829,
+      "eventsSha256": "adcb2df3e2ca57cf6fd1db606cd31c9fa47f42152b28b8cedc87c0a488faa961"
+    },
+    {
+      "id": "debug-rounding-1-grove",
+      "task": "debug-rounding",
+      "repeat": 1,
+      "mode": "grove",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 51552,
+      "setupMs": 695,
+      "seedCommit": "756bf8f6c44b7cc4030bcc991bd1fde67927d66f",
+      "acceptancePassed": true,
+      "acceptanceTests": 7,
+      "usage": {
+        "input_tokens": 94493,
+        "cached_input_tokens": 85504,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 960,
+        "reasoning_output_tokens": 23
+      },
+      "usageReceipts": 1,
+      "groveCalls": 1,
+      "commandExecutions": 4,
+      "failures": [],
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "uncachedInputTokens": 8989,
+      "eventsSha256": "9440f5de3f4be1fa5ed9171d9e84a342265ef753df7c2d3812c289e8bcb31625"
+    },
+    {
+      "id": "feature-shipping-1-baseline",
+      "task": "feature-shipping",
+      "repeat": 1,
+      "mode": "baseline",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 56741,
+      "setupMs": 0,
+      "seedCommit": "086686e4736c10e50c639620004a762985727113",
+      "acceptancePassed": true,
+      "acceptanceTests": 5,
+      "usage": {
+        "input_tokens": 77494,
+        "cached_input_tokens": 69504,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 885,
+        "reasoning_output_tokens": 19
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 5,
+      "failures": [],
+      "seedTree": "ddefa8ed3baf26d85c34b3af5e92ce568bfc8f19",
+      "uncachedInputTokens": 7990,
+      "eventsSha256": "c3715b24400d5086e1be9ba62c0854971779a5964c3043cb25471f9aa17a7d43"
+    },
+    {
+      "id": "feature-shipping-1-grove",
+      "task": "feature-shipping",
+      "repeat": 1,
+      "mode": "grove",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 59366,
+      "setupMs": 683,
+      "seedCommit": "de226e267f084d7f92b341199e0f55694f35dd68",
+      "acceptancePassed": true,
+      "acceptanceTests": 5,
+      "usage": {
+        "input_tokens": 94471,
+        "cached_input_tokens": 84736,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1153,
+        "reasoning_output_tokens": 73
+      },
+      "usageReceipts": 1,
+      "groveCalls": 1,
+      "commandExecutions": 4,
+      "failures": [],
+      "seedTree": "ddefa8ed3baf26d85c34b3af5e92ce568bfc8f19",
+      "uncachedInputTokens": 9735,
+      "eventsSha256": "c2b2e944e0764ecb0b5f0007fd44efda1b0a9c7699224bf12ac476c5e241533a"
+    },
+    {
+      "id": "debug-rounding-2-grove",
+      "task": "debug-rounding",
+      "repeat": 2,
+      "mode": "grove",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 52403,
+      "setupMs": 686,
+      "seedCommit": "eea601c3a83ecf74b0a4e3d4f1e75e4f308e8fdf",
+      "acceptancePassed": true,
+      "acceptanceTests": 7,
+      "usage": {
+        "input_tokens": 95677,
+        "cached_input_tokens": 86784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1018,
+        "reasoning_output_tokens": 57
+      },
+      "usageReceipts": 1,
+      "groveCalls": 1,
+      "commandExecutions": 4,
+      "failures": [],
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "uncachedInputTokens": 8893,
+      "eventsSha256": "4be383e31a7a1e92f181969f5d3a5c87bac2660fab8ac529cdd5b599008dc050"
+    },
+    {
+      "id": "debug-rounding-2-baseline",
+      "task": "debug-rounding",
+      "repeat": 2,
+      "mode": "baseline",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 56098,
+      "setupMs": 0,
+      "seedCommit": "af3053685ee81e665f2d2236713978243a9791d8",
+      "acceptancePassed": true,
+      "acceptanceTests": 6,
+      "usage": {
+        "input_tokens": 61808,
+        "cached_input_tokens": 39296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 812,
+        "reasoning_output_tokens": 17
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 4,
+      "failures": [],
+      "seedTree": "d2c24766c3c1ec8003800517cddcd41f4ccd14dd",
+      "uncachedInputTokens": 22512,
+      "eventsSha256": "15f9e259ebdc792466a881261522e8b34689a3967392a5d7849f6cc45301c71d"
+    },
+    {
+      "id": "feature-shipping-2-grove",
+      "task": "feature-shipping",
+      "repeat": 2,
+      "mode": "grove",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 48717,
+      "setupMs": 685,
+      "seedCommit": "f5899748d7b275b5638a5af3791753fe772ec9a0",
+      "acceptancePassed": true,
+      "acceptanceTests": 10,
+      "usage": {
+        "input_tokens": 79325,
+        "cached_input_tokens": 67584,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 966,
+        "reasoning_output_tokens": 23
+      },
+      "usageReceipts": 1,
+      "groveCalls": 1,
+      "commandExecutions": 5,
+      "failures": [],
+      "seedTree": "ddefa8ed3baf26d85c34b3af5e92ce568bfc8f19",
+      "uncachedInputTokens": 11741,
+      "eventsSha256": "1b558307989771039ede9a3296fa5f1e3ce71ec331d40cf06a478977fa45f42d"
+    },
+    {
+      "id": "feature-shipping-2-baseline",
+      "task": "feature-shipping",
+      "repeat": 2,
+      "mode": "baseline",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "exitCode": 0,
+      "wallMs": 41627,
+      "setupMs": 0,
+      "seedCommit": "2fed6f401adbc0a1443723f8454e859a5a928fb2",
+      "acceptancePassed": true,
+      "acceptanceTests": 5,
+      "usage": {
+        "input_tokens": 77465,
+        "cached_input_tokens": 70144,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 873,
+        "reasoning_output_tokens": 16
+      },
+      "usageReceipts": 1,
+      "groveCalls": 0,
+      "commandExecutions": 4,
+      "failures": [],
+      "seedTree": "ddefa8ed3baf26d85c34b3af5e92ce568bfc8f19",
+      "uncachedInputTokens": 7321,
+      "eventsSha256": "3d1b2908b7e5f0d38035fe7159dde7fa90df1ed078a4e6425191c6fc633080ed"
+    }
+  ],
+  "comparisons": [
+    {
+      "task": "debug-rounding",
+      "baseline": {
+        "input": 123725,
+        "cached": 96384,
+        "output": 1710
+      },
+      "grove": {
+        "input": 190170,
+        "cached": 172288,
+        "output": 1978
+      },
+      "inputSaved": -66445,
+      "outputSaved": -268,
+      "totalSaved": -66713,
+      "savingsPercent": -53.19,
+      "allPassed": true
+    },
+    {
+      "task": "feature-shipping",
+      "baseline": {
+        "input": 154959,
+        "cached": 139648,
+        "output": 1758
+      },
+      "grove": {
+        "input": 173796,
+        "cached": 152320,
+        "output": 2119
+      },
+      "inputSaved": -18837,
+      "outputSaved": -361,
+      "totalSaved": -19198,
+      "savingsPercent": -12.25,
+      "allPassed": true
+    }
+  ],
+  "overall": {
+    "baseline": {
+      "input": 278684,
+      "cached": 236032,
+      "uncached": 42652,
+      "output": 3468,
+      "combined": 282152
+    },
+    "grove": {
+      "input": 363966,
+      "cached": 324608,
+      "uncached": 39358,
+      "output": 4097,
+      "combined": 368063
+    },
+    "extraTokens": 85911,
+    "increasePercent": 30.45,
+    "allPassed": true
+  },
+  "verification": {
+    "runsChecked": 8,
+    "singleTurnReceiptsMatch": true,
+    "identicalStartingTreesPerTask": true,
+    "groveActuallyCalled": true,
+    "heldoutChecksAllPassed": true
+  }
+}
