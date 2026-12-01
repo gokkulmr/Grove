@@ -1,5 +1,7 @@
 #!/usr/bin/env node
+import { dashboard } from './dashboard.ts';
 import { parseArgs } from 'node:util';
+import { changeView } from './changes.ts';
 import { preparePrompt } from './prepare.ts';
 import { Grove } from './store.ts';
 import { context } from './context.ts';
@@ -18,6 +20,8 @@ Usage: grove <command> [arguments]
                                     Register + index; optionally configure local agents
   register <directory> [--fork]       Register a clone; --fork accepts changed origin as a new identity
   status                            Refresh availability and list repositories/checkouts
+  dashboard                         Serve the local repository dashboard on a free loopback port
+  changes <checkout-id>              Write a private HTML view of changes since the previous view
   index <checkout-id>                Publish/reuse a tracked-source file snapshot
   graph <checkout-id>                Refresh and return the file-level graph
   mark-deleted <checkout-id> --confirm
@@ -49,7 +53,7 @@ Options: --home <directory>          Local store (GROVE_HOME; legacy PROJECTG_HO
          --help                     Show this help
          --json                     Print a machine-readable init result or preparation receipt
 
-No network, model calls, updates, telemetry, or Git transports.
+Dashboard listens on loopback only. No outbound connections, model calls, updates, telemetry, or Git transports.
 Bundled parsers cover TypeScript, JavaScript and Python; other languages have file-level graphs.
 Automatic watching, source backups and live team sync are not implemented.
 Local MCP entrypoint: grove-mcp --checkout <checkout-id> [--home <directory>]
@@ -66,8 +70,11 @@ try {
   } });
   const [command, ...args] = positionals;
   if (values.help || !command) process.stdout.write(help);
-  else {
-    const arities: Record<string, number> = { init: -1, backup: 1, restore: 2, register: 1, status: 0, index: 1, graph: 1, 'mark-deleted': 1, remember: 2, memories: 1, context: 2, suggest: 2, prepare: 2, export: 2, import: 2, review: 2, 'decision-add': 2, 'decision-show': 2, 'decision-review': 2, decisions: 1 };
+  else if (command === 'dashboard') {
+    if (args.length || Object.keys(values).some(key => key !== 'home')) throw new Error('Usage: grove dashboard [--home <directory>]');
+    await dashboard(values.home);
+  } else {
+    const arities: Record<string, number> = { changes: 1, init: -1, backup: 1, restore: 2, register: 1, status: 0, index: 1, graph: 1, 'mark-deleted': 1, remember: 2, memories: 1, context: 2, suggest: 2, prepare: 2, export: 2, import: 2, review: 2, 'decision-add': 2, 'decision-show': 2, 'decision-review': 2, decisions: 1 };
     if (!Object.hasOwn(arities, command) || (command === 'init' ? args.length > 1 : args.length !== arities[command])) throw new Error('Invalid command or arguments. Run with --help.');
     if (values['dry-run'] && !['init', 'import'].includes(command)) throw new Error('--dry-run is only supported for init and import');
     if (values.agents !== undefined && command !== 'init') throw new Error('--agents is only supported for init');
@@ -95,6 +102,7 @@ try {
       case 'register': result = store!.register(args[0], values.fork); break;
       case 'status': result = store!.list(); break;
       case 'index': result = store!.index(args[0]); break;
+      case 'changes': result = changeView(store!, args[0]); break;
       case 'graph': result = store!.graph(args[0]); break;
       case 'mark-deleted': result = store!.markDeleted(args[0]); break;
       case 'remember': result = store!.remember(args[0], args[1], values.evidence, values.reviewed); break;

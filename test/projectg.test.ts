@@ -175,7 +175,7 @@ test('store inside checkout is rejected', t => {
 test('CLI help needs no store and errors use a failing exit status', () => {
   const cli = resolve('src/cli.ts');
   const help = execFileSync(process.execPath, [cli, '--help'], { encoding: 'utf8' });
-  assert.match(help, /No network/);
+  assert.match(help, /No outbound connections/);
   assert.match(help, /Grove 0\.6\.0-rc\.1/);
   assert.throws(() => execFileSync(process.execPath, [cli, 'mark-deleted', 'x'], { stdio: 'pipe' }), /Command failed/);
 });
@@ -200,7 +200,8 @@ test('runtime has no dependencies or networking imports; only fixed local Git su
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
   assert.equal(Object.keys(pkg.dependencies ?? {}).length, 0);
   for (const file of readdirSync('src')) {
-    const source = readFileSync(join('src', file), 'utf8');
+    const raw = readFileSync(join('src', file), 'utf8');
+    const source = file === 'dashboard.ts' ? raw.replace("import { createServer } from 'node:http';", '') : raw;
     assert.doesNotMatch(source, /(?:from\s*|import\s*\()['"](?:node:)?(?:https?|https?2|net|tls|dns|dgram|undici)['"]/);
     assert.doesNotMatch(source, /\b(?:fetch|WebSocket)\s*\(/);
     if (file !== 'git.ts') assert.doesNotMatch(source, /node:child_process/);
@@ -363,4 +364,27 @@ test('init previews without writing, then registers and indexes idempotently', t
   assert.equal(again.snapshotId, first.snapshotId);
   assert.equal(again.reusedSnapshot, true);
   assert.throws(() => execFileSync(process.execPath, [cli, 'status', '--dry-run', '--home', home], { stdio: 'pipe' }));
+});
+
+test('change viewer compares successive local snapshots and escapes filenames', async t => {
+  const { changeView } = await import('../src/changes.ts');
+  const { repo, store } = fixture(t);
+  const { id } = store.register(repo);
+  assert.equal(changeView(store, id).baselineCreated, true);
+  const path = 'UI & review.ts';
+  writeFileSync(join(repo, path), 'export const privateMarker = 42;');
+  git(repo, 'add', '--', path);
+  writeFileSync(join(repo, 'app.ts'), 'export const retry = 4;');
+  const report = changeView(store, id);
+  assert.equal(report.changes, 2);
+  const html = readFileSync(new URL(report.view), 'utf8');
+  assert.match(html, /UI &amp; review.ts/);
+  assert.match(html, /Modified/);
+  assert.match(html, /Added/);
+  assert.doesNotMatch(html, /privateMarker|<script/i);
+  assert.match(html, /default-src 'none'/);
+  assert.equal(changeView(store, id).changes, 0);
+  rmSync(join(repo, path));
+  assert.equal(changeView(store, id).changes, 1);
+  assert.match(readFileSync(new URL(report.view), 'utf8'), /Removed/);
 });

@@ -110,7 +110,7 @@ require `--fork`.
 | Two checkouts have different edits | Each checkout gets its own content snapshot and evidence checks. |
 | A branch contains merge conflicts | Current graph publication stops until Git conflicts are resolved. |
 | Agents repeatedly explore the same code | Cached parsed facts and bounded retrieval supply relevant paths, symbols and reviewed memory. |
-| Organization data must stay local | No model API, telemetry, updater, socket listener or Git transport in the runtime. |
+| Organization data must stay local | Local processing and storage. The optional dashboard listens on loopback. Grove makes no outbound model, telemetry, update or Git transport requests. |
 
 Grove stores graphs and memory, **not a recoverable main copy of your source**.
 Source backups remain your responsibility. Offline local storage cannot observe
@@ -525,8 +525,7 @@ Tests use temporary local Git repositories. The package test builds and installs
 a tarball into a temporary prefix with an empty npm cache, initializes an existing
 project, and calls MCP through the installed JavaScript server. They cover clone recovery, dirty-copy
 isolation, conflicts, stale evidence, parser reuse, import resolution, policy,
-backup/restore and MCP protocol behavior. On macOS, the suite can be run under
-`sandbox-exec` with `(deny network*)`; this has passed on one development device.
+backup/restore and MCP protocol behavior. The dashboard integration test requires loopback access. Earlier source and package tests passed under macOS network denial.
 The application needs target-platform network-denial, permissions and live-agent
 tests before an organization-wide release.
 
@@ -693,3 +692,48 @@ initialize-in-your-project experience and graph-assisted coding workflow. Grove
 has its own implementation and original connected-tree icon; no Graft source or
 branding is copied. Grove is [MIT licensed](LICENSE); bundled parser licenses and
 provenance remain in `vendor/tree-sitter/`.
+
+### View changes locally
+
+Run `grove changes <checkout-id>` before editing to record a baseline. Run it
+after editing and open the printed file URL. Each run replaces the report for
+that checkout. Reload the browser tab to see the new comparison. The baseline
+is separate for each checkout, repository identity, branch and policy.
+The report shows added, modified and removed tracked source paths within
+Grove's indexing policy. Intermediate edits that cancel out between runs do
+not appear. It does not identify which person or agent edited a file.
+
+The viewer writes an owner-only HTML file on POSIX under the local Grove
+store. It contains paths and branch metadata, without source bodies, scripts,
+external assets, telemetry or a listening server. Keep the store on a local
+non-synced disk and use a trusted browser profile without extensions that read
+local files. A cloud coding agent has its own data handling; viewing this file
+requires no agent or account.
+
+### Local workspace dashboard
+
+Run `grove dashboard` (or `node dist/cli.js dashboard` in the built clone).
+Open the printed http://localhost address. The base URL opens Grove Home. Select a repository in the sidebar and switch between Journal, Checkouts, Notes & responses and Memory. Each launch uses an available loopback port; set GROVE_DASHBOARD_PORT to reuse a chosen port. Other processes on your device can also open the home URL. Ctrl-C stops it.
+Use the same `--home` as your other Grove commands. The repository sidebar
+lists every registered repository in that store. Select one to see its checkouts,
+recorded status, changed tracked files, recent events, decisions and memory.
+The page rereads SQLite every 15 seconds. Changes appear when Grove indexes
+the checkout, for example with `grove index <checkout-id>`. Comparisons begin
+at the first index with this version and reset on branch, identity or policy changes.
+These are the two latest distinct indexed states for that checkout. The dashboard
+does not watch the filesystem, read Copilot chats, or attribute edits to a person.
+Dashboard reads use read-only SQLite. A same-origin form can append a journal entry to the local store. A local browser and local, non-synced Grove store keep
+the dashboard on device. Copilot's own model connection is independent.
+
+### Repository journal
+
+Open a repository in the dashboard and select a local calendar date. Each newly
+observed snapshot transition within the same checkout, branch and policy records
+its time and file differences. Run `grove index <checkout-id>` after a change.
+Edits between indexing runs appear together. On upgrade Grove can recover the
+last comparison previously retained for each checkout.
+
+Choose **Write a note** for personal context or **Save assistant response** to
+paste a completion summary. Use the links inside a change to attach an entry to
+that observation. Entries are filed by the day you save them. They live only in
+Grove's local SQLite store outside the repository. No chat integration is required.

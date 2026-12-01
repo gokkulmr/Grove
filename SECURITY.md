@@ -3,10 +3,13 @@
 Grove is a single-user local release candidate. Do not treat it as a sandbox or
 as an audited enterprise security boundary.
 
-The runtime has no networking features and invokes only fixed read-only local Git
-queries. Tests check this surface statically, and the suite is exercised with
-macOS network denial. The release README describes validation coverage. Cross-platform child-process hardening and
-deployment-specific checks are still required before strict deployment.
+Indexing and prompt preparation use local files and fixed read-only Git queries.
+The optional dashboard serves HTTP on IPv4 loopback and accepts same-origin
+journal submissions. Other local processes can access the dashboard. Its session
+cookie remembers navigation and does not authenticate users. Stored notes and
+pasted assistant summaries share the SQLite store's file permissions. The
+dashboard needs loopback access for its integration test. Production deployment
+requires the organization's own device and software review.
 
 Explicitly selected agent setup writes project-local MCP JSON configuration.
 It preserves unrelated entries, rejects unmanaged Grove entries and existing

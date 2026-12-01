@@ -1,3 +1,4 @@
+import { initializeJournal } from './journal.ts';
 import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import { chmodSync, mkdirSync, realpathSync, statSync } from 'node:fs';
@@ -72,12 +73,17 @@ export class Grove {
         snapshot_id TEXT NOT NULL REFERENCES snapshots(id), path TEXT NOT NULL, facts_json TEXT NOT NULL,
         PRIMARY KEY(snapshot_id,path)
       );
+      CREATE TABLE IF NOT EXISTS checkout_comparisons (
+        checkout_id TEXT PRIMARY KEY REFERENCES checkouts(id), scope TEXT NOT NULL,
+        previous TEXT, current TEXT NOT NULL, observed_at TEXT NOT NULL
+      );
       CREATE TABLE IF NOT EXISTS events (
         id INTEGER PRIMARY KEY, checkout_id TEXT NOT NULL REFERENCES checkouts(id),
         kind TEXT NOT NULL, at TEXT NOT NULL
       );
       PRAGMA user_version=1;
     `);
+    initializeJournal(this.db);
   }
   close() { this.db.close(); }
   transaction<T>(fn: () => T): T {
@@ -215,6 +221,18 @@ export class Grove {
           }
         }
       }
+      const scope = JSON.stringify([checkout.repository_id, end.branch, policyKey(policy)]);
+      const prior = this.db.prepare('SELECT current,scope FROM checkout_comparisons WHERE checkout_id=?').get(id);
+      if (prior && prior.scope === scope && prior.current !== snapshotId) {
+        this.db.prepare('INSERT INTO journal_changes(repository,checkout,branch,policy,previous,current,at) VALUES(?,?,?,?,?,?,?)')
+          .run(checkout.repository_id,id,end.branch,policyKey(policy),prior.current,snapshotId,now());
+      }
+      this.db.prepare(`INSERT INTO checkout_comparisons VALUES(?,?,NULL,?,?)
+        ON CONFLICT(checkout_id) DO UPDATE SET
+          previous=CASE WHEN scope=excluded.scope THEN current ELSE NULL END,
+          current=excluded.current, scope=excluded.scope, observed_at=excluded.observed_at
+        WHERE scope<>excluded.scope OR current<>excluded.current`)
+        .run(id, scope, snapshotId, now());
       this.db.prepare('UPDATE checkouts SET snapshot_id=?,updated_at=? WHERE id=?').run(snapshotId, now(), id);
       this.event(id, reused ? 'snapshot-reused' : 'snapshot-created');
     });
